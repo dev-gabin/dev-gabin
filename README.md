@@ -13,10 +13,12 @@
     <img src="https://img.shields.io/badge/NOTION-PORTFOLIO-000000?style=for-the-badge&logo=notion&logoColor=white" alt="Notion Portfolio" />
   </a>
 </p>
-
 <p align="center">
-  AI Vision 개발자를 목표로 공부하고 있습니다.<br>
-  객체 탐지, 영상 처리, 온디바이스 AI, 임베디드 시스템 프로젝트와 학습 내용을 기록합니다.
+  <strong>컴퓨터 비전과 온디바이스 AI 분야의 개발자를 목표로 공부하고 있습니다.</strong>
+  <br><br>
+  AI 모델이 실제 디바이스에서 동작하고 하드웨어와 연동되는 과정에 관심이 있습니다.<br>
+  객체 탐지, 영상 처리, 임베디드 시스템 관련 프로젝트를 통해<br>
+  AI 기술에 대한 이해와 구현 역량을 쌓아가고 있습니다.
 </p>
 
 <hr>
