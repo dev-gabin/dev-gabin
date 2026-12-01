@@ -15,11 +15,10 @@
 </p>
 
 <p align="center">
-  <strong>컴퓨터 비전과 온디바이스 AI 분야의 개발자를 목표로 공부하고 있습니다.</strong>
+  <strong>객체 탐지와 영상 처리에 관심을 두고, AI 비전 개발자를 목표로 공부하고 있습니다.</strong>
   <br><br>
-  AI 모델이 실제 디바이스에서 동작하고 하드웨어와 연동되는 과정에 관심이 있습니다.<br>
-  객체 탐지, 영상 처리, 임베디드 시스템 관련 프로젝트를 통해<br>
-  AI 기술에 대한 이해와 구현 역량을 쌓아가고 있습니다.
+  YOLO와 OpenCV로 이미지와 영상 속 객체를 탐지하는 프로젝트를 진행했고,<br>
+  모델 경량화와 실제 보드에서의 추론을 실습하고 있습니다.
 </p>
 
 ---
@@ -30,6 +29,38 @@
   <br><br>
   <strong>법학과 · 학사 졸업</strong>
 </p>
+
+---
+
+## 🛠️ Tech Stack
+
+### AI & Computer Vision
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![YOLO](https://img.shields.io/badge/YOLO-111111?style=flat-square)
+![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white)
+
+### Embedded Systems & Linux
+
+![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white)
+![Jetson Nano](https://img.shields.io/badge/Jetson_Nano-76B900?style=flat-square&logo=nvidia&logoColor=white)
+![Raspberry Pi](https://img.shields.io/badge/Raspberry_Pi-A22846?style=flat-square&logo=raspberrypi&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-222222?style=flat-square&logo=linux&logoColor=white)
+![STM32](https://img.shields.io/badge/STM32-03234B?style=flat-square&logo=stmicroelectronics&logoColor=white)
+![ESP32](https://img.shields.io/badge/ESP32-E7352C?style=flat-square&logo=espressif&logoColor=white)
+![Arduino](https://img.shields.io/badge/Arduino-00979D?style=flat-square&logo=arduino&logoColor=white)
+
+### Database & Network
+
+![MariaDB](https://img.shields.io/badge/MariaDB-003545?style=flat-square&logo=mariadb&logoColor=white)
+![TCP/IP](https://img.shields.io/badge/TCP%2FIP-0078D6?style=flat-square)
+
+### Development Tools
+
+![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)
+![VS Code](https://img.shields.io/badge/VS_Code-007ACC?style=flat-square)
+![STM32CubeMX](https://img.shields.io/badge/STM32CubeMX-03234B?style=flat-square)
 
 ---
 
@@ -78,38 +109,6 @@
 
 ---
 
-## 🛠️ Tech Stack
-
-### AI & Computer Vision
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![YOLO](https://img.shields.io/badge/YOLO-111111?style=flat-square)
-![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white)
-
-### Embedded Systems & Linux
-
-![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white)
-![Jetson Nano](https://img.shields.io/badge/Jetson_Nano-76B900?style=flat-square&logo=nvidia&logoColor=white)
-![Raspberry Pi](https://img.shields.io/badge/Raspberry_Pi-A22846?style=flat-square&logo=raspberrypi&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-222222?style=flat-square&logo=linux&logoColor=white)
-![STM32](https://img.shields.io/badge/STM32-03234B?style=flat-square&logo=stmicroelectronics&logoColor=white)
-![ESP32](https://img.shields.io/badge/ESP32-E7352C?style=flat-square&logo=espressif&logoColor=white)
-![Arduino](https://img.shields.io/badge/Arduino-00979D?style=flat-square&logo=arduino&logoColor=white)
-
-### Database & Network
-
-![MariaDB](https://img.shields.io/badge/MariaDB-003545?style=flat-square&logo=mariadb&logoColor=white)
-![TCP/IP](https://img.shields.io/badge/TCP%2FIP-0078D6?style=flat-square)
-
-### Development Tools
-
-![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)
-![VS Code](https://img.shields.io/badge/VS_Code-007ACC?style=flat-square)
-![STM32CubeMX](https://img.shields.io/badge/STM32CubeMX-03234B?style=flat-square)
-
----
-
 ## 📖 Currently Learning
 
 `AI Engineering` · `Computer Vision & Deep Learning` · `On-Device AI` · `C/C++`
@@ -120,6 +119,7 @@
 
 | Repository | Description |
 | :--- | :--- |
+| [Practice-AI](https://github.com/dev-gabin/Practice-AI) | AI 모델 최적화 및 TOPST AI-G NPU 추론 실습 |
 | [Practice-STM32](https://github.com/dev-gabin/Practice-STM32) | MCU 프로그래밍 및 임베디드 시스템 실습 |
 | [Practice-linux](https://github.com/dev-gabin/Practice-linux) | Linux, 네트워크 및 시스템 실습 |
 | [Practice-c_basic](https://github.com/dev-gabin/Practice-c_basic) | C 언어 및 프로그래밍 기초 |
