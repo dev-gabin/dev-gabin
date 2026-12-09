@@ -1,0 +1,128 @@
+name: Update profile statistics
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 23 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/profile-stats.yml']
+permissions:
+  contents: write
+concurrency:
+  group: profile-stats
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out profile
+        uses: actions/checkout@v4
+      - name: Generate public statistics and migrate README
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request, urllib.error, urllib.parse
+          from collections import Counter
+          from datetime import date, timedelta
+          from pathlib import Path
+          from xml.sax.saxutils import escape
+          from xml.etree import ElementTree as ET
+
+          user = "dev-gabin"
+          def api(path):
+              url = "https://api.github.com" + path
+              headers = {"Accept": "application/vnd.github+json", "User-Agent": "profile-stats", "X-GitHub-Api-Version": "2022-11-28"}
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(url, headers={**headers, "Authorization": "Bearer " + os.environ["GH_TOKEN"]}), timeout=30) as r:
+                      return json.load(r)
+              except urllib.error.HTTPError as e:
+                  if e.code not in (403, 404):
+                      raise
+                  with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as r:
+                      return json.load(r)
+
+          repos = []
+          page = 1
+          while True:
+              batch = api(f"/users/{user}/repos?type=owner&per_page=100&page={page}")
+              repos.extend(r for r in batch if not r["fork"] and not r["private"])
+              if len(batch) < 100:
+                  break
+              page += 1
+          langs = Counter()
+          for repo in repos:
+              if repo["name"] != user:
+                  langs.update(api("/repos/" + repo["full_name"] + "/languages"))
+
+          def count_search(kind, query):
+              result = api("/search/" + kind + "?" + urllib.parse.urlencode({"q": query, "per_page": 1}))
+              if result.get("incomplete_results"):
+                  raise RuntimeError("Incomplete public search results")
+              return result["total_count"]
+
+          since = date.today() - timedelta(days=365)
+          stats = [
+              ("Total Stars", sum(r["stargazers_count"] for r in repos)),
+              ("Commits (past year)", count_search("commits", f"author:{user} committer-date:>={since} is:public")),
+              ("Total PRs", count_search("issues", f"author:{user} is:pr is:public")),
+              ("Total Issues", count_search("issues", f"author:{user} is:issue is:public")),
+              ("Public Repositories", len(repos)),
+          ]
+          def txt(x, y, value, size=14, color="#24292F", weight=400, anchor="start"):
+              return f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}" font-weight="{weight}" text-anchor="{anchor}">{escape(str(value))}</text>'
+
+          def card(title, body):
+              return '<svg xmlns="http://www.w3.org/2000/svg" width="450" height="230" viewBox="0 0 450 230" role="img"><title>' + escape(title) + '</title><rect width="450" height="230" rx="6" fill="#F6F8FA"/><g font-family="Segoe UI, Arial, sans-serif">' + txt(25,35,title,20,"#175CD3",600) + body + '</g></svg>'
+
+          body = "".join(txt(25, 69+i*28, label) + txt(425,69+i*28,f"{value:,}",15,"#175CD3",600,"end") for i,(label,value) in enumerate(stats))
+          stats_svg = card("GitHub Stats", body + txt(25,218,"Public GitHub data only",11))
+          total = sum(langs.values())
+          colors = {"Python":"#3572A5","C":"#555555","C++":"#f34b7d","HTML":"#e34c26","JavaScript":"#f1e05a","Jupyter Notebook":"#DA5B0B","Shell":"#89e051","CSS":"#563d7c","CMake":"#DA3434"}
+          top = langs.most_common(7)
+          if len(langs) > 7:
+              top.append(("Other", total-sum(n for _,n in top)))
+          body = ""
+          if total:
+              x = 25
+              for lang,n in top:
+                  width = 400*n/total
+                  color = colors.get(lang,"#75869a")
+                  body += f'<rect x="{x:.4f}" y="52" width="{width:.4f}" height="10" fill="{color}"/>'
+                  x += width
+              for i,(lang,n) in enumerate(top):
+                  x,y = 25+(i%2)*205,87+(i//2)*27
+                  body += f'<circle cx="{x+5}" cy="{y-4}" r="4" fill="{colors.get(lang,"#75869a")}"/>' + txt(x+15,y,lang,12) + txt(x+195,y,f"{n/total:.1%}",12,anchor="end")
+          else:
+              body = txt(25,90,"No language data available")
+          langs_svg = card("Most Used Languages",body+txt(25,218,"Public non-fork repositories · code bytes",11))
+          for svg in (stats_svg, langs_svg):
+              ET.fromstring(svg)
+          out = Path("assets/profile-stats")
+          out.mkdir(parents=True, exist_ok=True)
+          (out/"stats.svg").write_text(stats_svg,encoding="utf-8")
+          (out/"languages.svg").write_text(langs_svg,encoding="utf-8")
+
+          # Only replace the two legacy image URLs; leave all other README content untouched.
+          import re
+          readme = Path("README.md")
+          old = readme.read_text(encoding="utf-8")
+          new = re.sub(r'https://github-readme-stats(?:-fast)?\.vercel\.app/api/top-langs/\?[^"]+', 'assets/profile-stats/languages.svg', old)
+          new = re.sub(r'https://github-readme-stats(?:-fast)?\.vercel\.app/api\?[^"]+', 'assets/profile-stats/stats.svg', new)
+          if 'src="assets/profile-stats/stats.svg"' not in new or 'src="assets/profile-stats/languages.svg"' not in new:
+              raise RuntimeError("README statistics links do not match expected format")
+          if new != old:
+              readme.write_text(new,encoding="utf-8")
+          PY
+      - name: Commit updated cards
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/profile-stats/stats.svg assets/profile-stats/languages.svg README.md
+          if git diff --cached --quiet; then
+            echo "Statistics unchanged."
+            exit 0
+          fi
+          git commit -m "chore: refresh profile statistics"
+          git push origin HEAD:main
