@@ -7,53 +7,53 @@
 </picture>
 
 <a href="https://github.com/dev-gabin">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=16&duration=3200&pause=1000&color=52796F&center=true&vCenter=true&width=720&height=40&lines=Code.+Learn.+Build.+%7C+AI+Vision+%C2%B7+On-Device+AI;YOLO+%C2%B7+OpenCV+%C2%B7+Model+Quantization+%C2%B7+Edge+NPU;Bringing+computer+vision+models+to+real+hardware." alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=15&duration=3200&pause=1000&color=354F52&center=true&vCenter=true&width=720&height=38&lines=Code.+Learn.+Build.+%7C+AI+Vision+%C2%B7+On-Device+AI;YOLO+%C2%B7+OpenCV+%C2%B7+Model+Quantization+%C2%B7+Edge+NPU;Bringing+computer+vision+models+to+real+hardware." alt="Typing SVG" />
 </a>
 
 <p>
-  <a href="https://app.notion.com/p/gabin-dev/Gabin-Portfolio-3bf06eb7616180c983ddde0fd40d9abc"><img src="https://img.shields.io/badge/Notion_Portfolio-354F52?style=flat-square&logo=notion&logoColor=F4F7F6" alt="Notion Portfolio" /></a>
+  <a href="https://app.notion.com/p/gabin-dev/Gabin-Portfolio-3bf06eb7616180c983ddde0fd40d9abc"><img src="https://img.shields.io/badge/Notion-Portfolio-EAF3F0?style=flat-square&labelColor=354F52&logo=notion&logoColor=F7FAF9" alt="Notion Portfolio" /></a>
 </p>
 
 </div>
 
 ---
 
-### 👋 About Me
+### About Me
 
 > **객체 탐지와 영상 처리**에 관심을 두고, **AI 비전 개발자**를 목표로 공부하고 있습니다.  
 > **YOLO**와 **OpenCV**로 이미지·영상 속 객체를 탐지하는 프로젝트를 진행했고,  
 > **모델 경량화**와 실제 **온디바이스 보드 · NPU 추론**을 실습하고 있습니다.
 
-- 🎓 **Education** — 서울기술교육센터 · 온디바이스 AI SW 개발 1기 (`2026.07 – 2027.02`) · 법학과 학사 졸업
-- 🔎 **Currently Learning** — `AI Engineering` · `Computer Vision & Deep Learning` · `On-Device AI` · `C/C++`
+- **Education** — 서울기술교육센터 · 온디바이스 AI SW 개발 1기 (`2026.07 – 2027.02`) · 법학과 학사 졸업
+- **Currently Learning** — `AI Engineering` · `Computer Vision & Deep Learning` · `On-Device AI` · `C/C++`
 
 ---
 
-### 🛠️ Tech Stack
+### Tech Stack
 
 | 분야 | 스택 |
 | :--- | :--- |
-| **AI & Computer Vision** | <img src="https://img.shields.io/badge/Python-354F52?style=flat-square&logo=python&logoColor=FACC15" alt="Python" /> <img src="https://img.shields.io/badge/YOLO-354F52?style=flat-square&logo=ultralytics&logoColor=A7DFD2" alt="YOLO" /> <img src="https://img.shields.io/badge/OpenCV-354F52?style=flat-square&logo=opencv&logoColor=818CF8" alt="OpenCV" /><br/>`Object Detection` `Quantization` `Pruning` `TOPST AI-G NPU` |
-| **Embedded & Linux** | <img src="https://img.shields.io/badge/C-354F52?style=flat-square&logo=c&logoColor=E2E8F0" alt="C" /> <img src="https://img.shields.io/badge/Jetson_Nano-354F52?style=flat-square&logo=nvidia&logoColor=A3E635" alt="Jetson Nano" /> <img src="https://img.shields.io/badge/Raspberry_Pi-354F52?style=flat-square&logo=raspberrypi&logoColor=FB7185" alt="Raspberry Pi" /> <img src="https://img.shields.io/badge/Linux-354F52?style=flat-square&logo=linux&logoColor=FCC624" alt="Linux" /> <img src="https://img.shields.io/badge/STM32-354F52?style=flat-square&logo=stmicroelectronics&logoColor=38BDF8" alt="STM32" /> <img src="https://img.shields.io/badge/ESP32-354F52?style=flat-square&logo=espressif&logoColor=F87171" alt="ESP32" /> <img src="https://img.shields.io/badge/Arduino-354F52?style=flat-square&logo=arduino&logoColor=2DD4BF" alt="Arduino" /> |
-| **Database & Network** | <img src="https://img.shields.io/badge/MariaDB-354F52?style=flat-square&logo=mariadb&logoColor=7DD3FC" alt="MariaDB" /> <img src="https://img.shields.io/badge/TCP%2FIP-354F52?style=flat-square" alt="TCP/IP" /> |
-| **Development Tools** | <img src="https://img.shields.io/badge/Git-354F52?style=flat-square&logo=git&logoColor=FB923C" alt="Git" /> <img src="https://img.shields.io/badge/GitHub-354F52?style=flat-square&logo=github&logoColor=E2E8F0" alt="GitHub" /> <img src="https://img.shields.io/badge/VS_Code-354F52?style=flat-square" alt="VS Code" /> <img src="https://img.shields.io/badge/STM32CubeMX-354F52?style=flat-square&logo=stmicroelectronics&logoColor=A7DFD2" alt="STM32CubeMX" /> |
+| **AI & Computer Vision** | <img src="https://img.shields.io/badge/Python-EAF3F0?style=flat-square&logo=python&logoColor=354F52" alt="Python" /> <img src="https://img.shields.io/badge/YOLO-EAF3F0?style=flat-square&logo=ultralytics&logoColor=354F52" alt="YOLO" /> <img src="https://img.shields.io/badge/OpenCV-EAF3F0?style=flat-square&logo=opencv&logoColor=354F52" alt="OpenCV" /><br/>`Object Detection` `Quantization` `Pruning` `TOPST AI-G NPU` |
+| **Embedded & Linux** | <img src="https://img.shields.io/badge/C-EAF3F0?style=flat-square&logo=c&logoColor=354F52" alt="C" /> <img src="https://img.shields.io/badge/Jetson_Nano-EAF3F0?style=flat-square&logo=nvidia&logoColor=354F52" alt="Jetson Nano" /> <img src="https://img.shields.io/badge/Raspberry_Pi-EAF3F0?style=flat-square&logo=raspberrypi&logoColor=354F52" alt="Raspberry Pi" /> <img src="https://img.shields.io/badge/Linux-EAF3F0?style=flat-square&logo=linux&logoColor=354F52" alt="Linux" /> <img src="https://img.shields.io/badge/STM32-EAF3F0?style=flat-square&logo=stmicroelectronics&logoColor=354F52" alt="STM32" /> <img src="https://img.shields.io/badge/ESP32-EAF3F0?style=flat-square&logo=espressif&logoColor=354F52" alt="ESP32" /> <img src="https://img.shields.io/badge/Arduino-EAF3F0?style=flat-square&logo=arduino&logoColor=354F52" alt="Arduino" /> |
+| **Database & Network** | <img src="https://img.shields.io/badge/MariaDB-EAF3F0?style=flat-square&logo=mariadb&logoColor=354F52" alt="MariaDB" /> <img src="https://img.shields.io/badge/TCP%2FIP-EAF3F0?style=flat-square" alt="TCP/IP" /> |
+| **Development Tools** | <img src="https://img.shields.io/badge/Git-EAF3F0?style=flat-square&logo=git&logoColor=354F52" alt="Git" /> <img src="https://img.shields.io/badge/GitHub-EAF3F0?style=flat-square&logo=github&logoColor=354F52" alt="GitHub" /> <img src="https://img.shields.io/badge/VS_Code-EAF3F0?style=flat-square" alt="VS Code" /> <img src="https://img.shields.io/badge/STM32CubeMX-EAF3F0?style=flat-square&logo=stmicroelectronics&logoColor=354F52" alt="STM32CubeMX" /> |
 
 ---
 
-### 🚀 Featured Projects
+### Featured Projects
 
 | 프로젝트 | 설명 및 기술 스택 |
 | :--- | :--- |
-| 🔍 [**Retrace**](https://github.com/dev-gabin/Project-Retrace)<br/><img src="https://img.shields.io/badge/2026.10-52796F?style=flat-square" alt="2026.10" /> <img src="https://img.shields.io/badge/2인_팀-354F52?style=flat-square" alt="2인 팀" /> | **온디바이스 AI 기반 스마트 공간 블랙박스**<br/>물건의 마지막 목격 정보(Last Seen)를 기록하고 레이저 · 스마트 서랍으로 위치를 안내합니다.<br/>`On-Device AI` `Computer Vision` `Embedded` |
-| 🚗 [**TERRA 자율주행 로버**](https://github.com/gayoung228/Project-Terra_self-driving)<br/><img src="https://img.shields.io/badge/2026.08-52796F?style=flat-square" alt="2026.08" /> <img src="https://img.shields.io/badge/4인_팀-354F52?style=flat-square" alt="4인 팀" /> | **STM32 기반 2WD 자율주행 로버**<br/>MPU6050 기반 진행 방향 보정 및 VL53L0X ToF 센서 기반 장애물 감지 · 회피를 구현했습니다.<br/>`STM32` `C` `MPU6050` `VL53L0X` |
-| 🍳 [**Smart Kitchen Assistant**](https://github.com/dev-gabin/Project-smart-kitchen-assistant)<br/><img src="https://img.shields.io/badge/2026.07-52796F?style=flat-square" alt="2026.07" /> <img src="https://img.shields.io/badge/2인_팀-354F52?style=flat-square" alt="2인 팀" /> | **AI 기반 Hands-Free 조리 지원 시스템**<br/>실시간 연기 감지, 제스처 제어 및 음성 기반 타이머 안내를 결합한 스마트 주방 어시스턴트입니다.<br/>`Python` `YOLO` `OpenCV` `Gesture Recognition` |
+| [**Retrace**](https://github.com/dev-gabin/Project-Retrace)<br/><img src="https://img.shields.io/badge/2026.10-354F52?style=flat-square" alt="2026.10" /> <img src="https://img.shields.io/badge/2인_팀-EAF3F0?style=flat-square" alt="2인 팀" /> | **온디바이스 AI 기반 스마트 공간 블랙박스**<br/>물건의 마지막 목격 정보(Last Seen)를 기록하고 레이저 · 스마트 서랍으로 위치를 안내합니다.<br/>`On-Device AI` `Computer Vision` `Embedded` |
+| [**TERRA 자율주행 로버**](https://github.com/gayoung228/Project-Terra_self-driving)<br/><img src="https://img.shields.io/badge/2026.08-354F52?style=flat-square" alt="2026.08" /> <img src="https://img.shields.io/badge/4인_팀-EAF3F0?style=flat-square" alt="4인 팀" /> | **STM32 기반 2WD 자율주행 로버**<br/>MPU6050 기반 진행 방향 보정 및 VL53L0X ToF 센서 기반 장애물 감지 · 회피를 구현했습니다.<br/>`STM32` `C` `MPU6050` `VL53L0X` |
+| [**Smart Kitchen Assistant**](https://github.com/dev-gabin/Project-smart-kitchen-assistant)<br/><img src="https://img.shields.io/badge/2026.07-354F52?style=flat-square" alt="2026.07" /> <img src="https://img.shields.io/badge/2인_팀-EAF3F0?style=flat-square" alt="2인 팀" /> | **AI 기반 Hands-Free 조리 지원 시스템**<br/>실시간 연기 감지, 제스처 제어 및 음성 기반 타이머 안내를 결합한 스마트 주방 어시스턴트입니다.<br/>`Python` `YOLO` `OpenCV` `Gesture Recognition` |
 
 ---
 
-### 📚 Learning Archive
+### Learning Archive
 
 <details open>
-<summary><b>🧠 온디바이스 AI (1)</b> — Quantization · Pruning · TOPST AI-G NPU</summary>
+<summary><b>온디바이스 AI (1)</b> — Quantization · Pruning · TOPST AI-G NPU</summary>
 <br/>
 
 | 저장소 | 내용 |
@@ -63,7 +63,7 @@
 </details>
 
 <details open>
-<summary><b>⚙️ 임베디드 &amp; 시스템 (3)</b> — STM32 · Linux · C</summary>
+<summary><b>임베디드 &amp; 시스템 (3)</b> — STM32 · Linux · C</summary>
 <br/>
 
 | 저장소 | 내용 |
@@ -76,7 +76,7 @@
 
 ---
 
-### 📊 GitHub Stats
+### GitHub Stats
 
 <div align="center">
   <img src="assets/profile-stats/stats.svg" width="48%" alt="GitHub 활동 통계" />
