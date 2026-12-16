@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="204" viewBox="0 0 880 204" role="img" aria-label="GA_BIN — AI Vision, On-Device AI, Embedded Systems">
   <defs>
     <linearGradient id="bgDark" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#191B21" />
-      <stop offset="100%" stop-color="#282F3F" />
+      <stop offset="0%" stop-color="#1D1C1E" />
+      <stop offset="100%" stop-color="#373334" />
     </linearGradient>
     <pattern id="gridDark" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="1.5" cy="1.5" r="0.9" fill="#90AED7" fill-opacity="0.16" />
+      <circle cx="1.5" cy="1.5" r="0.9" fill="#B7A89F" fill-opacity="0.16" />
     </pattern>
     <clipPath id="clipDark">
       <rect width="880" height="204" rx="14" />
@@ -19,52 +19,52 @@
   <g clip-path="url(#clipDark)">
     <rect width="880" height="204" fill="url(#bgDark)" />
     <rect width="880" height="204" fill="url(#gridDark)" />
-    <rect x="0.75" y="0.75" width="878.5" height="202.5" rx="13.25" fill="none" stroke="#354E72" stroke-width="1.2" />
+    <rect x="0.75" y="0.75" width="878.5" height="202.5" rx="13.25" fill="none" stroke="#50494A" stroke-width="1.2" />
 
     <!-- Left Identity Block -->
     <g font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
-      <rect x="34" y="28" width="236" height="25" rx="12.5" fill="#1C2A41" stroke="#48658C" stroke-width="1" />
-      <circle cx="49" cy="40.5" r="3.6" fill="#A6CDFF" />
-      <text x="61" y="44.5" fill="#CCE2FF" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="700" letter-spacing="0.7">ON-DEVICE AI · VISION</text>
+      <rect x="34" y="28" width="236" height="25" rx="12.5" fill="#2B282A" stroke="#675D5A" stroke-width="1" />
+      <circle cx="49" cy="40.5" r="3.6" fill="#D5BEB0" />
+      <text x="61" y="44.5" fill="#E9DED7" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="700" letter-spacing="0.7">ON-DEVICE AI · VISION</text>
 
-      <text x="34" y="107" fill="#F5F9FF" font-size="46" font-weight="800" letter-spacing="2">GA_BIN</text>
-      <text x="34" y="138" fill="#D2E2F6" font-size="16.5" font-weight="600">AI Vision · On-Device AI · Embedded Systems</text>
-      <text x="34" y="168" fill="#A2BBD9" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="500">YOLO · OpenCV · Quantization · Edge NPU · STM32</text>
+      <text x="34" y="107" fill="#F9F7F5" font-size="46" font-weight="800" letter-spacing="2">GA_BIN</text>
+      <text x="34" y="138" fill="#E7DFDA" font-size="16.5" font-weight="600">AI Vision · On-Device AI · Embedded Systems</text>
+      <text x="34" y="168" fill="#C6B9B2" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="500">YOLO · OpenCV · Quantization · Edge NPU · STM32</text>
     </g>
 
     <!-- Right Minimal Vision-to-Edge Pipeline Diagram -->
     <g transform="translate(454, 24)">
-      <rect x="0" y="0" width="394" height="156" rx="12" fill="#181B22" fill-opacity="0.92" stroke="#354F73" stroke-width="1.1" />
-      <text x="16" y="26" fill="#ADD1FF" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="700" letter-spacing="0.8">EDGE VISION PIPELINE</text>
-      <line x1="16" y1="36" x2="378" y2="36" stroke="#273C5C" stroke-width="1" />
+      <rect x="0" y="0" width="394" height="156" rx="12" fill="#211F21" fill-opacity="0.92" stroke="#524C49" stroke-width="1.1" />
+      <text x="16" y="26" fill="#E3D8D0" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="700" letter-spacing="0.8">EDGE VISION PIPELINE</text>
+      <line x1="16" y1="36" x2="378" y2="36" stroke="#433E3C" stroke-width="1" />
 
       <!-- Node 1 -->
-      <rect x="16" y="52" width="104" height="60" rx="9" fill="#20324C" stroke="#4B6993" stroke-width="1.1" />
-      <text x="68" y="77" fill="#F3F8FF" font-family="Segoe UI, -apple-system, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Perception</text>
-      <text x="68" y="97" fill="#B6CDEB" font-family="Consolas, monospace" font-size="10.8" font-weight="600" text-anchor="middle">YOLO · OpenCV</text>
+      <rect x="16" y="52" width="104" height="60" rx="9" fill="#353132" stroke="#6C625E" stroke-width="1.1" />
+      <text x="68" y="77" fill="#F8F5F3" font-family="Segoe UI, -apple-system, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Perception</text>
+      <text x="68" y="97" fill="#D0C6C0" font-family="Consolas, monospace" font-size="10.8" font-weight="600" text-anchor="middle">YOLO · OpenCV</text>
 
       <!-- Arrow 1 -->
-      <line x1="122" y1="82" x2="141" y2="82" stroke="#A6CDFF" stroke-width="1.6" class="flow" />
-      <path d="M 138 78 L 144 82 L 138 86" fill="none" stroke="#A6CDFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      <line x1="122" y1="82" x2="141" y2="82" stroke="#D5BEB0" stroke-width="1.6" class="flow" />
+      <path d="M 138 78 L 144 82 L 138 86" fill="none" stroke="#D5BEB0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
 
       <!-- Node 2 -->
-      <rect x="146" y="52" width="104" height="60" rx="9" fill="#365780" stroke="#A6CDFF" stroke-opacity="0.7" stroke-width="1.1" />
+      <rect x="146" y="52" width="104" height="60" rx="9" fill="#5B504B" stroke="#D5BEB0" stroke-opacity="0.7" stroke-width="1.1" />
       <text x="198" y="77" fill="#FFFFFF" font-family="Segoe UI, -apple-system, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Optimize</text>
-      <text x="198" y="97" fill="#E3EFFF" font-family="Consolas, monospace" font-size="10.8" font-weight="600" text-anchor="middle">INT8 · Pruning</text>
+      <text x="198" y="97" fill="#F5EBE6" font-family="Consolas, monospace" font-size="10.8" font-weight="600" text-anchor="middle">INT8 · Pruning</text>
 
       <!-- Arrow 2 -->
-      <line x1="252" y1="82" x2="271" y2="82" stroke="#A6CDFF" stroke-width="1.6" class="flow" />
-      <path d="M 268 78 L 274 82 L 268 86" fill="none" stroke="#A6CDFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      <line x1="252" y1="82" x2="271" y2="82" stroke="#D5BEB0" stroke-width="1.6" class="flow" />
+      <path d="M 268 78 L 274 82 L 268 86" fill="none" stroke="#D5BEB0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
 
       <!-- Node 3 -->
-      <rect x="276" y="52" width="102" height="60" rx="9" fill="#20324C" stroke="#4B6993" stroke-width="1.1" />
-      <text x="327" y="77" fill="#F3F8FF" font-family="Segoe UI, -apple-system, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Edge Run</text>
-      <text x="327" y="97" fill="#B6CDEB" font-family="Consolas, monospace" font-size="10.8" font-weight="600" text-anchor="middle">NPU · STM32</text>
+      <rect x="276" y="52" width="102" height="60" rx="9" fill="#353132" stroke="#6C625E" stroke-width="1.1" />
+      <text x="327" y="77" fill="#F8F5F3" font-family="Segoe UI, -apple-system, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Edge Run</text>
+      <text x="327" y="97" fill="#D0C6C0" font-family="Consolas, monospace" font-size="10.8" font-weight="600" text-anchor="middle">NPU · STM32</text>
 
       <!-- Subtle feedback loop -->
-      <path d="M 327 114 L 327 134 L 68 134 L 68 116" fill="none" stroke="#5276A3" stroke-width="1.2" stroke-dasharray="3 3" />
-      <rect x="146" y="124" width="104" height="19" rx="9.5" fill="#181B22" stroke="#48658C" stroke-width="1" />
-      <text x="198" y="137" fill="#ADD1FF" font-family="Consolas, monospace" font-size="10" font-weight="700" text-anchor="middle">REAL-TIME LOOP</text>
+      <path d="M 327 114 L 327 134 L 68 134 L 68 116" fill="none" stroke="#82736B" stroke-width="1.2" stroke-dasharray="3 3" />
+      <rect x="146" y="124" width="104" height="19" rx="9.5" fill="#211F21" stroke="#675D5A" stroke-width="1" />
+      <text x="198" y="137" fill="#E3D8D0" font-family="Consolas, monospace" font-size="10" font-weight="700" text-anchor="middle">REAL-TIME LOOP</text>
     </g>
   </g>
 </svg>
