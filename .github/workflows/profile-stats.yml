@@ -68,12 +68,12 @@ jobs:
           public_repos = len(repos)
           total_stars = sum(r["stargazers_count"] for r in repos)
 
-          def txt(x, y, value, size=13, color="#1D2D2E", weight=500, anchor="start", family="Segoe UI, -apple-system, BlinkMacSystemFont, Arial, sans-serif"):
+          def txt(x, y, value, size=14, color="#1D2D2E", weight=600, anchor="start", family="Segoe UI, -apple-system, BlinkMacSystemFont, Arial, sans-serif"):
               return f'<text x="{x}" y="{y}" fill="{color}" font-family="{family}" font-size="{size}" font-weight="{weight}" text-anchor="{anchor}">{escape(str(value))}</text>'
 
           def card(title, subtitle, body, extra_defs=""):
               return (
-                  '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="196" viewBox="0 0 400 196" role="img">'
+                  '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="220" viewBox="0 0 400 220" role="img">'
                   f'<title>{escape(title)}</title>'
                   '<defs>'
                   '<linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">'
@@ -81,10 +81,10 @@ jobs:
                   '</linearGradient>'
                   f'{extra_defs}'
                   '</defs>'
-                  '<rect width="400" height="196" rx="12" fill="url(#cardBg)"/>'
-                  '<rect x="0.75" y="0.75" width="398.5" height="194.5" rx="11.25" fill="none" stroke="#C5DCD4" stroke-width="1.2"/>'
-                  + txt(22, 34, title, 15.5, "#162627", 700)
-                  + txt(378, 33, subtitle, 10.5, "#5C7874", 500, "end")
+                  '<rect width="400" height="220" rx="12" fill="url(#cardBg)"/>'
+                  '<rect x="0.75" y="0.75" width="398.5" height="218.5" rx="11.25" fill="none" stroke="#C5DCD4" stroke-width="1.2"/>'
+                  + txt(20, 36, title, 18, "#162627", 700)
+                  + txt(380, 35, subtitle, 11.5, "#5C7874", 600, "end")
                   + body
                   + '</svg>'
               )
@@ -96,14 +96,14 @@ jobs:
           ]
           tiles = []
           for i, (label, val) in enumerate(kpis):
-              tx = 22 + i * 122
+              tx = 20 + i * 123
               tiles.append(
-                  f'<rect x="{tx}" y="52" width="112" height="104" rx="10" fill="#FFFFFF" stroke="#D1E3DD" stroke-width="1.1"/>'
-                  + txt(tx + 56, 104, f"{val:,}", 26, "#1D2D2E", 800, "middle")
-                  + txt(tx + 56, 134, label, 11.5, "#4E6B68", 600, "middle")
+                  f'<rect x="{tx}" y="54" width="114" height="122" rx="10" fill="#FFFFFF" stroke="#D1E3DD" stroke-width="1.1"/>'
+                  + txt(tx + 57, 114, f"{val:,}", 30, "#162627", 800, "middle")
+                  + txt(tx + 57, 149, label, 13, "#3B5554", 600, "middle")
               )
           footer_note = f"Public activity · Stars {total_stars:,}" if total_stars else "Public GitHub activity"
-          stats_svg = card("GitHub Stats", "PAST YEAR", "".join(tiles) + txt(22, 179, footer_note, 10.5, "#5C7874", 400))
+          stats_svg = card("GitHub Stats", "PAST YEAR", "".join(tiles) + txt(20, 202, footer_note, 11.5, "#5C7874", 500))
 
           total = sum(langs.values())
           colors = {
@@ -128,48 +128,48 @@ jobs:
           body = ""
           if total:
               bars = ['<g clip-path="url(#barClip)">']
-              x = 22.0
+              x = 20.0
               for lang, n in top:
-                  width = 356.0 * n / total
+                  width = 360.0 * n / total
                   color = colors.get(lang, "#8FA8A3")
-                  bars.append(f'<rect x="{x:.4f}" y="52" width="{width:.4f}" height="10" fill="{color}"/>')
+                  bars.append(f'<rect x="{x:.4f}" y="54" width="{width:.4f}" height="11" fill="{color}"/>')
                   x += width
               bars.append('</g>')
               body += "".join(bars)
-              body += '<rect x="22" y="72" width="356" height="104" rx="10" fill="#FFFFFF" stroke="#D1E3DD" stroke-width="1.1"/>'
+              body += '<rect x="20" y="75" width="360" height="124" rx="10" fill="#FFFFFF" stroke="#D1E3DD" stroke-width="1.1"/>'
               for i, (lang, n) in enumerate(top):
-                  y = 95 + i * 24
+                  y = 102 + i * 29
                   if i > 0:
-                      body += f'<line x1="36" y1="{y - 16}" x2="364" y2="{y - 16}" stroke="#EDF4F1" stroke-width="1"/>'
+                      body += f'<line x1="34" y1="{y - 19}" x2="366" y2="{y - 19}" stroke="#EDF4F1" stroke-width="1"/>'
                   c = colors.get(lang, "#8FA8A3")
                   body += (
-                      f'<circle cx="42" cy="{y - 4}" r="4.2" fill="{c}"/>'
-                      + txt(54, y, lang, 12.5, "#1D2D2E", 600)
-                      + txt(364, y, f"{n / total:.1%}", 12.5, "#354F52", 700, "end")
+                      f'<circle cx="42" cy="{y - 5}" r="4.8" fill="{c}"/>'
+                      + txt(56, y, lang, 14.5, "#162627", 600)
+                      + txt(366, y, f"{n / total:.1%}", 14.5, "#354F52", 700, "end")
                   )
           else:
-              body = txt(22, 98, "No language data available", 13, "#4E6B68")
+              body = txt(20, 108, "No language data available", 14, "#4E6B68")
 
           langs_svg = card(
               "Top Languages",
               "CODE BYTES",
               body,
-              extra_defs='<clipPath id="barClip"><rect x="22" y="52" width="356" height="10" rx="5"/></clipPath>',
+              extra_defs='<clipPath id="barClip"><rect x="20" y="54" width="360" height="11" rx="5.5"/></clipPath>',
           )
           for svg in (stats_svg, langs_svg):
               ET.fromstring(svg)
           out = Path("assets/profile-stats")
           out.mkdir(parents=True, exist_ok=True)
-          (out / "stats-kpi.svg").write_text(stats_svg, encoding="utf-8")
-          (out / "languages-kpi.svg").write_text(langs_svg, encoding="utf-8")
+          (out / "stats-card.svg").write_text(stats_svg, encoding="utf-8")
+          (out / "languages-card.svg").write_text(langs_svg, encoding="utf-8")
 
           # Only replace the two legacy image URLs; leave all other README content untouched.
           import re
           readme = Path("README.md")
           old = readme.read_text(encoding="utf-8")
-          new = re.sub(r'https://github-readme-stats(?:-fast)?\.vercel\.app/api/top-langs/\?[^"]+', 'assets/profile-stats/languages-kpi.svg', old)
-          new = re.sub(r'https://github-readme-stats(?:-fast)?\.vercel\.app/api\?[^"]+', 'assets/profile-stats/stats-kpi.svg', new)
-          if 'src="assets/profile-stats/stats-kpi.svg"' not in new or 'src="assets/profile-stats/languages-kpi.svg"' not in new:
+          new = re.sub(r'https://github-readme-stats(?:-fast)?\.vercel\.app/api/top-langs/\?[^"]+', 'assets/profile-stats/languages-card.svg', old)
+          new = re.sub(r'https://github-readme-stats(?:-fast)?\.vercel\.app/api\?[^"]+', 'assets/profile-stats/stats-card.svg', new)
+          if 'src="assets/profile-stats/stats-card.svg"' not in new or 'src="assets/profile-stats/languages-card.svg"' not in new:
               raise RuntimeError("README statistics links do not match expected format")
           if new != old:
               readme.write_text(new, encoding="utf-8")
@@ -178,7 +178,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/profile-stats/stats-kpi.svg assets/profile-stats/languages-kpi.svg README.md
+          git add assets/profile-stats/stats-card.svg assets/profile-stats/languages-card.svg README.md
           if git diff --cached --quiet; then
             echo "Statistics unchanged."
             exit 0
