@@ -71,59 +71,50 @@ jobs:
               ("Public Repositories", len(repos)),
           ]
 
-          def txt(x, y, value, size=12.5, color="#5E564F", weight=400, anchor="start", family="Segoe UI, -apple-system, Helvetica Neue, Arial, sans-serif", spacing=None):
-              sp = f' letter-spacing="{spacing}"' if spacing else ""
-              return f'<text x="{x}" y="{y}" fill="{color}" font-family="{family}" font-size="{size}" font-weight="{weight}" text-anchor="{anchor}"{sp}>{escape(str(value))}</text>'
+          def txt(x, y, value, size=12.5, color="#E2ECE9", weight=400, anchor="start", family="Segoe UI, -apple-system, Arial, sans-serif"):
+              return f'<text x="{x}" y="{y}" fill="{color}" font-family="{family}" font-size="{size}" font-weight="{weight}" text-anchor="{anchor}">{escape(str(value))}</text>'
 
-          def card(title, tag, body, extra_defs=""):
+          def card(title, body, extra_defs=""):
               return (
-                  '<svg xmlns="http://www.w3.org/2000/svg" width="450" height="236" viewBox="0 0 450 236" role="img">'
+                  '<svg xmlns="http://www.w3.org/2000/svg" width="450" height="214" viewBox="0 0 450 214" role="img">'
                   f'<title>{escape(title)}</title>'
                   '<defs>'
-                  '<linearGradient id="creamBg" x1="0%" y1="0%" x2="100%" y2="100%">'
-                  '<stop offset="0%" stop-color="#FAF8F4"/><stop offset="100%" stop-color="#F3EDE4"/>'
-                  '</linearGradient>'
-                  '<linearGradient id="accentRule" x1="0%" y1="0%" x2="100%" y2="0%">'
-                  '<stop offset="0%" stop-color="#8FA69B"/><stop offset="100%" stop-color="#C9AFA8"/>'
+                  '<linearGradient id="sageBg" x1="0%" y1="0%" x2="100%" y2="100%">'
+                  '<stop offset="0%" stop-color="#2B3D3F"/><stop offset="100%" stop-color="#354F52"/>'
                   '</linearGradient>'
                   f'{extra_defs}'
                   '</defs>'
-                  '<rect width="450" height="236" rx="14" fill="url(#creamBg)"/>'
-                  '<rect x="0.75" y="0.75" width="448.5" height="234.5" rx="13.25" fill="none" stroke="#E2D9CC" stroke-width="1.1"/>'
-                  '<rect x="26" y="18" width="38" height="2.2" rx="1.1" fill="url(#accentRule)"/>'
-                  + txt(26, 42, title, 16.5, "#26221F", 600, spacing="0.3")
-                  + '<rect x="358" y="25" width="66" height="19" rx="9.5" fill="#EFEAE1" stroke="#DDD3C5" stroke-width="0.9"/>'
-                  + txt(391, 37.5, tag, 9, "#786F66", 600, "middle", "Segoe UI, -apple-system, sans-serif", "0.9")
+                  '<rect width="450" height="214" rx="10" fill="url(#sageBg)"/>'
+                  '<rect x="0.6" y="0.6" width="448.8" height="212.8" rx="9.4" fill="none" stroke="#52796F" stroke-opacity="0.45" stroke-width="1"/>'
+                  + txt(24, 34, title, 16.5, "#A7DFD2", 600)
                   + body
                   + '</svg>'
               )
 
           rows = []
           for i, (label, value) in enumerate(stats):
-              y = 76 + i * 28
-              if i > 0:
-                  rows.append(f'<line x1="26" y1="{y - 18}" x2="424" y2="{y - 18}" stroke="#EAE3D8" stroke-width="1"/>')
+              y = 66 + i * 26
               rows.append(
-                  f'<circle cx="31" cy="{y - 4}" r="2.5" fill="#8FA69B"/>'
-                  + txt(42, y, label, 12.5, "#5E564F", 400)
-                  + txt(424, y, f"{value:,}", 13.5, "#26221F", 600, "end")
+                  f'<circle cx="29" cy="{y - 4}" r="2.5" fill="#84A98C"/>'
+                  + txt(40, y, label, 12.5, "#E2ECE9", 400)
+                  + txt(426, y, f"{value:,}", 13.5, "#A7DFD2", 600, "end")
               )
-          stats_body = "".join(rows) + txt(26, 220, "Public GitHub data only", 10, "#968B82", 400)
-          stats_svg = card("GitHub Overview", "PUBLIC", stats_body)
+          stats_body = "".join(rows) + txt(24, 199, "Public GitHub data only", 10, "#9BB3AD", 400)
+          stats_svg = card("GitHub Stats", stats_body)
 
           total = sum(langs.values())
           colors = {
-              "C": "#8FA69B",
-              "Python": "#C2A699",
-              "C++": "#B99BA6",
-              "HTML": "#D4AE92",
-              "JavaScript": "#D9C698",
-              "Jupyter Notebook": "#D4B499",
-              "Shell": "#9EB3A2",
-              "CSS": "#B6ACBF",
-              "CMake": "#C7A3A0",
-              "Assembly": "#A8B2BD",
-              "Linker Script": "#C5B8C4",
+              "C": "#84A98C",
+              "Python": "#67B7DC",
+              "C++": "#F472B6",
+              "HTML": "#FB923C",
+              "JavaScript": "#FACC15",
+              "Jupyter Notebook": "#F59E0B",
+              "Shell": "#4ADE80",
+              "CSS": "#A78BFA",
+              "CMake": "#F87171",
+              "Assembly": "#94A3B8",
+              "Linker Script": "#CBD5E1",
           }
           top = langs.most_common(7)
           if len(langs) > 7:
@@ -131,29 +122,28 @@ jobs:
           body = ""
           if total:
               bars = ['<g clip-path="url(#barClip)">']
-              x = 26.0
+              x = 24.0
               for lang, n in top:
-                  width = 398.0 * n / total
-                  color = colors.get(lang, "#CFC7BC")
-                  bars.append(f'<rect x="{x:.4f}" y="58" width="{width:.4f}" height="8.5" fill="{color}"/>')
+                  width = 402.0 * n / total
+                  color = colors.get(lang, "#94A3B8")
+                  bars.append(f'<rect x="{x:.4f}" y="50" width="{width:.4f}" height="8.5" fill="{color}"/>')
                   x += width
               bars.append('</g>')
               body += "".join(bars)
               for i, (lang, n) in enumerate(top):
-                  lx, ly = 26 + (i % 2) * 204, 94 + (i // 2) * 27
-                  c = colors.get(lang, "#CFC7BC")
+                  lx, ly = 24 + (i % 2) * 206, 84 + (i // 2) * 25
+                  c = colors.get(lang, "#94A3B8")
                   body += (
                       f'<circle cx="{lx + 4.5}" cy="{ly - 4}" r="3.8" fill="{c}"/>'
-                      + txt(lx + 14, ly, lang, 11.8, "#4A433D", 400)
-                      + txt(lx + 194, ly, f"{n / total:.1%}", 11.8, "#7D736A", 500, "end")
+                      + txt(lx + 14, ly, lang, 11.8, "#E2ECE9", 400)
+                      + txt(lx + 196, ly, f"{n / total:.1%}", 11.8, "#B8CDC7", 500, "end")
                   )
           else:
-              body = txt(26, 96, "No language data available", 12.5, "#7D736A")
+              body = txt(24, 88, "No language data available", 12.5, "#B8CDC7")
           langs_svg = card(
-              "Language Breakdown",
-              "CODE",
-              body + txt(26, 220, "Public non-fork repositories · code bytes", 10, "#968B82", 400),
-              extra_defs='<clipPath id="barClip"><rect x="26" y="58" width="398" height="8.5" rx="4.25"/></clipPath>',
+              "Most Used Languages",
+              body + txt(24, 199, "Public non-fork repositories · code bytes", 10, "#9BB3AD", 400),
+              extra_defs='<clipPath id="barClip"><rect x="24" y="50" width="402" height="8.5" rx="4.25"/></clipPath>',
           )
           for svg in (stats_svg, langs_svg):
               ET.fromstring(svg)

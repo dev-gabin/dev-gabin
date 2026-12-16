@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="188" viewBox="0 0 880 188" role="img" aria-label="GA_BIN — AI Vision, On-Device AI, Embedded Systems">
+  <defs>
+    <linearGradient id="bgLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7FAF9" />
+      <stop offset="100%" stop-color="#E8F2EE" />
+    </linearGradient>
+    <pattern id="gridLight" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="0.9" fill="#52796F" fill-opacity="0.14" />
+    </pattern>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#354F52" />
+      <stop offset="100%" stop-color="#52796F" />
+    </linearGradient>
+    <clipPath id="clipLight">
+      <rect width="880" height="188" rx="14" />
+    </clipPath>
+    <style>
+      .flow { stroke-dasharray: 4 4; animation: dash 1.8s linear infinite; }
+      @keyframes dash { to { stroke-dashoffset: -16; } }
+    </style>
+  </defs>
+
+  <g clip-path="url(#clipLight)">
+    <rect width="880" height="188" fill="url(#bgLight)" />
+    <rect width="880" height="188" fill="url(#gridLight)" />
+    <rect x="0.75" y="0.75" width="878.5" height="186.5" rx="13.25" fill="none" stroke="#CBE0D8" stroke-width="1.2" />
+
+    <!-- Left Identity Block -->
+    <g font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
+      <rect x="38" y="32" width="224" height="22" rx="11" fill="#FFFFFF" stroke="#C4DBD3" stroke-width="1" />
+      <circle cx="52" cy="43" r="3.2" fill="#52796F" />
+      <text x="62" y="46.5" fill="#354F52" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" letter-spacing="0.8">ON-DEVICE AI · VISION</text>
+
+      <text x="38" y="102" fill="#1D2D2E" font-size="40" font-weight="800" letter-spacing="2">GA_BIN</text>
+      <text x="38" y="128" fill="#3B5554" font-size="14.5" font-weight="500">AI Vision · On-Device AI · Embedded Systems</text>
+      <text x="38" y="154" fill="#64807C" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="11.5">YOLO · OpenCV · Quantization · Edge NPU · STM32</text>
+    </g>
+
+    <!-- Right Minimal Vision-to-Edge Pipeline Diagram -->
+    <g transform="translate(466, 26)">
+      <rect x="0" y="0" width="376" height="136" rx="12" fill="#FFFFFF" fill-opacity="0.82" stroke="#CDE0D9" stroke-width="1" />
+      <text x="16" y="23" fill="#52796F" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" letter-spacing="0.9">EDGE VISION PIPELINE</text>
+      <line x1="16" y1="32" x2="360" y2="32" stroke="#E4EFEC" stroke-width="1" />
+
+      <!-- Node 1 -->
+      <rect x="16" y="48" width="96" height="52" rx="8" fill="#F4F9F7" stroke="#B7D2C9" stroke-width="1.1" />
+      <text x="64" y="70" fill="#1D2D2E" font-family="Segoe UI, -apple-system, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Perception</text>
+      <text x="64" y="87" fill="#5C7874" font-family="Consolas, monospace" font-size="9.5" text-anchor="middle">YOLO · OpenCV</text>
+
+      <!-- Arrow 1 -->
+      <line x1="114" y1="74" x2="137" y2="74" stroke="#52796F" stroke-width="1.5" class="flow" />
+      <path d="M 134 70 L 140 74 L 134 78" fill="none" stroke="#52796F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+
+      <!-- Node 2 -->
+      <rect x="142" y="48" width="96" height="52" rx="8" fill="#354F52" stroke="#2B4244" stroke-width="1.1" />
+      <text x="190" y="70" fill="#F4F8F7" font-family="Segoe UI, -apple-system, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Optimize</text>
+      <text x="190" y="87" fill="#CBE3DC" font-family="Consolas, monospace" font-size="9.5" text-anchor="middle">INT8 · Pruning</text>
+
+      <!-- Arrow 2 -->
+      <line x1="240" y1="74" x2="263" y2="74" stroke="#52796F" stroke-width="1.5" class="flow" />
+      <path d="M 260 70 L 266 74 L 260 78" fill="none" stroke="#52796F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+
+      <!-- Node 3 -->
+      <rect x="268" y="48" width="92" height="52" rx="8" fill="#F4F9F7" stroke="#B7D2C9" stroke-width="1.1" />
+      <text x="314" y="70" fill="#1D2D2E" font-family="Segoe UI, -apple-system, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Edge Run</text>
+      <text x="314" y="87" fill="#5C7874" font-family="Consolas, monospace" font-size="9.5" text-anchor="middle">NPU · STM32</text>
+
+      <!-- Subtle feedback loop -->
+      <path d="M 314 102 L 314 118 L 64 118 L 64 104" fill="none" stroke="#A6C4BA" stroke-width="1.1" stroke-dasharray="3 3" />
+      <rect x="148" y="109" width="84" height="16" rx="8" fill="#FFFFFF" stroke="#D3E4DE" stroke-width="0.9" />
+      <text x="190" y="120" fill="#52796F" font-family="Consolas, monospace" font-size="8.8" font-weight="600" text-anchor="middle">REAL-TIME LOOP</text>
+    </g>
+  </g>
+</svg>
