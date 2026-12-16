@@ -167,9 +167,9 @@ jobs:
           import re
           readme = Path("README.md")
           old = readme.read_text(encoding="utf-8")
-          new = re.sub(r'https://github-readme-stats(?:-fast)?\.vercel\.app/api/top-langs/\?[^"]+', 'assets/profile-stats/languages-card.svg', old)
-          new = re.sub(r'https://github-readme-stats(?:-fast)?\.vercel\.app/api\?[^"]+', 'assets/profile-stats/stats-card.svg', new)
-          if 'src="assets/profile-stats/stats-card.svg"' not in new or 'src="assets/profile-stats/languages-card.svg"' not in new:
+          new = re.sub(r'https://github-readme-stats(?:-fast)?\.vercel\.app/api/top-langs/\?[^"]+', 'assets/profile-stats/languages-card.svg?v=warmgray-e690c1', old)
+          new = re.sub(r'https://github-readme-stats(?:-fast)?\.vercel\.app/api\?[^"]+', 'assets/profile-stats/stats-card.svg?v=warmgray-e690c1', new)
+          if 'src="assets/profile-stats/stats-card.svg?v=warmgray-e690c1"' not in new or 'src="assets/profile-stats/languages-card.svg?v=warmgray-e690c1"' not in new:
               raise RuntimeError("README statistics links do not match expected format")
           if new != old:
               readme.write_text(new, encoding="utf-8")
