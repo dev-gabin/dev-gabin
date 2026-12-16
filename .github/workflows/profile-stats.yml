@@ -160,16 +160,16 @@ jobs:
               ET.fromstring(svg)
           out = Path("assets/profile-stats")
           out.mkdir(parents=True, exist_ok=True)
-          (out / "stats.svg").write_text(stats_svg, encoding="utf-8")
-          (out / "languages.svg").write_text(langs_svg, encoding="utf-8")
+          (out / "stats-kpi.svg").write_text(stats_svg, encoding="utf-8")
+          (out / "languages-kpi.svg").write_text(langs_svg, encoding="utf-8")
 
           # Only replace the two legacy image URLs; leave all other README content untouched.
           import re
           readme = Path("README.md")
           old = readme.read_text(encoding="utf-8")
-          new = re.sub(r'https://github-readme-stats(?:-fast)?\.vercel\.app/api/top-langs/\?[^"]+', 'assets/profile-stats/languages.svg', old)
-          new = re.sub(r'https://github-readme-stats(?:-fast)?\.vercel\.app/api\?[^"]+', 'assets/profile-stats/stats.svg', new)
-          if 'src="assets/profile-stats/stats.svg"' not in new or 'src="assets/profile-stats/languages.svg"' not in new:
+          new = re.sub(r'https://github-readme-stats(?:-fast)?\.vercel\.app/api/top-langs/\?[^"]+', 'assets/profile-stats/languages-kpi.svg', old)
+          new = re.sub(r'https://github-readme-stats(?:-fast)?\.vercel\.app/api\?[^"]+', 'assets/profile-stats/stats-kpi.svg', new)
+          if 'src="assets/profile-stats/stats-kpi.svg"' not in new or 'src="assets/profile-stats/languages-kpi.svg"' not in new:
               raise RuntimeError("README statistics links do not match expected format")
           if new != old:
               readme.write_text(new, encoding="utf-8")
@@ -178,7 +178,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/profile-stats/stats.svg assets/profile-stats/languages.svg README.md
+          git add assets/profile-stats/stats-kpi.svg assets/profile-stats/languages-kpi.svg README.md
           if git diff --cached --quiet; then
             echo "Statistics unchanged."
             exit 0
