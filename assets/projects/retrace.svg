@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="118" viewBox="0 0 280 118" role="img" aria-label="Retrace - Smart Space Blackbox">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1221" />
+      <stop offset="100%" stop-color="#172554" />
+    </linearGradient>
+    <radialGradient id="glow" cx="82%" cy="25%" r="55%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="280" height="118" rx="12" fill="url(#bg)" />
+  <rect width="280" height="118" rx="12" fill="url(#glow)" />
+  <rect x="0.75" y="0.75" width="278.5" height="116.5" rx="11.25" fill="none" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.2" />
+
+  <!-- Radar / Last-Seen Target Visual -->
+  <g transform="translate(226, 58)">
+    <circle r="30" fill="none" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1" />
+    <circle r="19" fill="none" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="4 3" />
+    <circle r="5" fill="#38BDF8" />
+    <line x1="-34" y1="0" x2="34" y2="0" stroke="#38BDF8" stroke-opacity="0.25" stroke-width="1" />
+    <line x1="0" y1="-34" x2="0" y2="34" stroke="#38BDF8" stroke-opacity="0.25" stroke-width="1" />
+  </g>
+
+  <rect x="16" y="16" width="96" height="20" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.45" />
+  <text x="64" y="29.5" fill="#7DD3FC" font-family="Consolas, monospace" font-size="9.5" font-weight="700" text-anchor="middle">ON-DEVICE AI</text>
+
+  <text x="16" y="64" fill="#F8FAFC" font-family="Segoe UI, sans-serif" font-size="22" font-weight="800">Retrace</text>
+  <text x="16" y="84" fill="#94A3B8" font-family="Segoe UI, sans-serif" font-size="11.5">Smart Space Blackbox</text>
+  <text x="16" y="103" fill="#64748B" font-family="Consolas, monospace" font-size="10">2026.10 · Team of 2</text>
+</svg>

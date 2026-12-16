@@ -70,39 +70,97 @@ jobs:
               ("Total Issues", count_search("issues", f"author:{user} is:issue is:public")),
               ("Public Repositories", len(repos)),
           ]
-          def txt(x, y, value, size=14, color="#24292F", weight=400, anchor="start"):
-              return f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}" font-weight="{weight}" text-anchor="{anchor}">{escape(str(value))}</text>'
 
-          def card(title, body):
-              return '<svg xmlns="http://www.w3.org/2000/svg" width="450" height="230" viewBox="0 0 450 230" role="img"><title>' + escape(title) + '</title><rect width="450" height="230" rx="6" fill="#F6F8FA"/><g font-family="Segoe UI, Arial, sans-serif">' + txt(25,35,title,20,"#175CD3",600) + body + '</g></svg>'
+          def txt(x, y, value, size=13, color="#CBD5E1", weight=400, anchor="start", family="Segoe UI, -apple-system, Arial, sans-serif"):
+              return f'<text x="{x}" y="{y}" fill="{color}" font-family="{family}" font-size="{size}" font-weight="{weight}" text-anchor="{anchor}">{escape(str(value))}</text>'
 
-          body = "".join(txt(25, 69+i*28, label) + txt(425,69+i*28,f"{value:,}",15,"#175CD3",600,"end") for i,(label,value) in enumerate(stats))
-          stats_svg = card("GitHub Stats", body + txt(25,218,"Public GitHub data only",11))
+          def card(title, badge, badge_color, body, extra_defs=""):
+              return (
+                  '<svg xmlns="http://www.w3.org/2000/svg" width="450" height="236" viewBox="0 0 450 236" role="img">'
+                  f'<title>{escape(title)}</title>'
+                  '<defs>'
+                  '<linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">'
+                  '<stop offset="0%" stop-color="#080D1A"/><stop offset="100%" stop-color="#131D36"/>'
+                  '</linearGradient>'
+                  '<linearGradient id="topBar" x1="0%" y1="0%" x2="100%" y2="0%">'
+                  '<stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#818CF8"/>'
+                  '</linearGradient>'
+                  f'{extra_defs}'
+                  '</defs>'
+                  '<rect width="450" height="236" rx="14" fill="url(#cardBg)"/>'
+                  '<rect x="0.75" y="0.75" width="448.5" height="234.5" rx="13.25" fill="none" stroke="#334155" stroke-opacity="0.75" stroke-width="1.2"/>'
+                  '<rect x="24" y="16" width="44" height="3" rx="1.5" fill="url(#topBar)"/>'
+                  + txt(24, 41, title, 18, "#F8FAFC", 700)
+                  + f'<rect x="352" y="24" width="74" height="20" rx="10" fill="#0F172A" stroke="{badge_color}" stroke-opacity="0.45" stroke-width="1"/>'
+                  + txt(389, 37.5, badge, 9.5, badge_color, 700, "middle", "Consolas, SFMono-Regular, monospace")
+                  + body
+                  + '</svg>'
+              )
+
+          rows = []
+          for i, (label, value) in enumerate(stats):
+              y = 74 + i * 28
+              if i > 0:
+                  rows.append(f'<line x1="24" y1="{y - 18}" x2="426" y2="{y - 18}" stroke="#1E293B" stroke-width="1"/>')
+              rows.append(
+                  f'<circle cx="30" cy="{y - 4.5}" r="2.8" fill="#38BDF8"/>'
+                  + txt(42, y, label, 13, "#CBD5E1", 500)
+                  + txt(426, y, f"{value:,}", 14, "#7DD3FC", 700, "end", "Consolas, SFMono-Regular, monospace")
+              )
+          stats_body = "".join(rows) + txt(24, 220, "Public GitHub data only", 10.5, "#64748B", 400)
+          stats_svg = card("GitHub Stats", "ACTIVITY", "#7DD3FC", stats_body)
+
           total = sum(langs.values())
-          colors = {"Python":"#3572A5","C":"#555555","C++":"#f34b7d","HTML":"#e34c26","JavaScript":"#f1e05a","Jupyter Notebook":"#DA5B0B","Shell":"#89e051","CSS":"#563d7c","CMake":"#DA3434"}
+          colors = {
+              "C": "#60A5FA",
+              "Python": "#38BDF8",
+              "C++": "#F472B6",
+              "HTML": "#FB923C",
+              "JavaScript": "#FACC15",
+              "Jupyter Notebook": "#F97316",
+              "Shell": "#4ADE80",
+              "CSS": "#A78BFA",
+              "CMake": "#F87171",
+              "Assembly": "#94A3B8",
+              "Linker Script": "#CBD5E1",
+          }
           top = langs.most_common(7)
           if len(langs) > 7:
-              top.append(("Other", total-sum(n for _,n in top)))
+              top.append(("Other", total - sum(n for _, n in top)))
           body = ""
           if total:
-              x = 25
-              for lang,n in top:
-                  width = 400*n/total
-                  color = colors.get(lang,"#75869a")
-                  body += f'<rect x="{x:.4f}" y="52" width="{width:.4f}" height="10" fill="{color}"/>'
+              bars = ['<g clip-path="url(#barClip)">']
+              x = 24.0
+              for lang, n in top:
+                  width = 402.0 * n / total
+                  color = colors.get(lang, "#94A3B8")
+                  bars.append(f'<rect x="{x:.4f}" y="58" width="{width:.4f}" height="10" fill="{color}"/>')
                   x += width
-              for i,(lang,n) in enumerate(top):
-                  x,y = 25+(i%2)*205,87+(i//2)*27
-                  body += f'<circle cx="{x+5}" cy="{y-4}" r="4" fill="{colors.get(lang,"#75869a")}"/>' + txt(x+15,y,lang,12) + txt(x+195,y,f"{n/total:.1%}",12,anchor="end")
+              bars.append('</g>')
+              body += "".join(bars)
+              for i, (lang, n) in enumerate(top):
+                  lx, ly = 24 + (i % 2) * 206, 94 + (i // 2) * 27
+                  c = colors.get(lang, "#94A3B8")
+                  body += (
+                      f'<circle cx="{lx + 5}" cy="{ly - 4}" r="4" fill="{c}"/>'
+                      + txt(lx + 15, ly, lang, 12, "#CBD5E1", 500)
+                      + txt(lx + 196, ly, f"{n / total:.1%}", 12, "#94A3B8", 600, "end", "Consolas, SFMono-Regular, monospace")
+                  )
           else:
-              body = txt(25,90,"No language data available")
-          langs_svg = card("Most Used Languages",body+txt(25,218,"Public non-fork repositories · code bytes",11))
+              body = txt(24, 96, "No language data available", 13, "#94A3B8")
+          langs_svg = card(
+              "Most Used Languages",
+              "LANGUAGES",
+              "#C7D2FE",
+              body + txt(24, 220, "Public non-fork repositories · code bytes", 10.5, "#64748B", 400),
+              extra_defs='<clipPath id="barClip"><rect x="24" y="58" width="402" height="10" rx="5"/></clipPath>',
+          )
           for svg in (stats_svg, langs_svg):
               ET.fromstring(svg)
           out = Path("assets/profile-stats")
           out.mkdir(parents=True, exist_ok=True)
-          (out/"stats.svg").write_text(stats_svg,encoding="utf-8")
-          (out/"languages.svg").write_text(langs_svg,encoding="utf-8")
+          (out / "stats.svg").write_text(stats_svg, encoding="utf-8")
+          (out / "languages.svg").write_text(langs_svg, encoding="utf-8")
 
           # Only replace the two legacy image URLs; leave all other README content untouched.
           import re
@@ -113,7 +171,7 @@ jobs:
           if 'src="assets/profile-stats/stats.svg"' not in new or 'src="assets/profile-stats/languages.svg"' not in new:
               raise RuntimeError("README statistics links do not match expected format")
           if new != old:
-              readme.write_text(new,encoding="utf-8")
+              readme.write_text(new, encoding="utf-8")
           PY
       - name: Commit updated cards
         run: |
