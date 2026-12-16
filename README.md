@@ -72,6 +72,6 @@
 ## GitHub Stats
 
 <div align="center">
-  <img src="assets/profile-stats/stats-card.svg" width="49%" alt="GitHub 활동 통계" />
-  <img src="assets/profile-stats/languages-card.svg" width="49%" alt="GitHub 저장소의 언어 비율" />
+  <img src="assets/profile-stats/stats-blue.svg" width="49%" alt="GitHub 활동 통계" />
+  <img src="assets/profile-stats/languages-blue.svg" width="49%" alt="GitHub 저장소의 언어 비율" />
 </div>
