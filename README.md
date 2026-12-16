@@ -1,9 +1,9 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg?v=warmgray-e690c1" />
-  <source media="(prefers-color-scheme: light)" srcset="assets/header-light.svg?v=warmgray-e690c1" />
-  <img src="assets/header-light.svg?v=warmgray-e690c1" width="100%" alt="GA_BIN — AI Vision, On-Device AI, Embedded Systems" />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-warm-gray-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/header-warm-gray-light.svg" />
+  <img src="assets/header-warm-gray-light.svg" width="100%" alt="GA_BIN — AI Vision, On-Device AI, Embedded Systems" />
 </picture>
 
 <a href="https://github.com/dev-gabin">
